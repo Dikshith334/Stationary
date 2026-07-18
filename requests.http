@@ -1,0 +1,34 @@
+@host = https://localhost:7443
+@clientId = dikshith-stationary-dashboard
+@clientSecret = stationary-demo-secret
+
+### Health
+GET {{host}}/health
+
+### Token
+# @name token
+POST {{host}}/api/auth/token
+Content-Type: application/json
+
+{
+  "clientId": "{{clientId}}",
+  "clientSecret": "{{clientSecret}}",
+  "moduleName": "postman"
+}
+
+### List Stationary Items
+GET {{host}}/api/stationary/items
+Authorization: Bearer {{token.response.body.$.accessToken}}
+
+### Partner Module Request
+POST {{host}}/api/stationary/partner-requests
+Authorization: Bearer {{token.response.body.$.accessToken}}
+Content-Type: application/json
+
+{
+  "moduleName": "amogh-grocery",
+  "useCase": "billing counter refill",
+  "requiredUnits": 20,
+  "preferredStationaryType": "Pen",
+  "maxRetailRupees": 150
+}

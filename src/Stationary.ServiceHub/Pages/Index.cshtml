@@ -1,0 +1,159 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Inventory Dashboard";
+}
+
+<section class="dashboard-grid">
+    <div class="workspace-panel inventory-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">MongoDB collection</p>
+                <h1>Stationary inventory</h1>
+            </div>
+            <button id="refreshItems" class="icon-button" type="button" title="Refresh inventory" aria-label="Refresh inventory">
+                <span aria-hidden="true">R</span>
+            </button>
+        </div>
+
+        <div class="table-wrap">
+            <table class="inventory-table">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Item</th>
+                        <th>Type</th>
+                        <th>Spec</th>
+                        <th>Rack</th>
+                        <th>Units</th>
+                        <th>Retail</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryRows">
+                    <tr>
+                        <td colspan="8" class="empty-cell">Sign in to load inventory.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <aside class="side-stack">
+        <form id="authForm" class="workspace-panel auth-panel">
+            <div class="panel-heading panel-heading--compact">
+                <div>
+                    <p class="eyebrow">JWT access</p>
+                    <h2>Auth</h2>
+                </div>
+                <span id="tokenState" class="pill pill--muted">No token</span>
+            </div>
+            <label>
+                Client ID
+                <input id="clientId" name="clientId" autocomplete="username" value="dikshith-stationary-dashboard" required />
+            </label>
+            <label>
+                Client Secret
+                <input id="clientSecret" name="clientSecret" autocomplete="current-password" type="password" value="stationary-demo-secret" required />
+            </label>
+            <button type="submit" class="primary-button">Sign in</button>
+        </form>
+
+        <form id="partnerForm" class="workspace-panel">
+            <div class="panel-heading panel-heading--compact">
+                <div>
+                    <p class="eyebrow">Module API</p>
+                    <h2>Partner request</h2>
+                </div>
+            </div>
+            <label>
+                Module
+                <input id="moduleName" name="moduleName" value="amogh-grocery" required />
+            </label>
+            <label>
+                Use case
+                <input id="useCase" name="useCase" value="billing counter refill" required />
+            </label>
+            <div class="form-grid">
+                <label>
+                    Units
+                    <input id="requiredUnits" name="requiredUnits" type="number" min="1" value="20" required />
+                </label>
+                <label>
+                    Max Rs.
+                    <input id="maxRetailRupees" name="maxRetailRupees" type="number" min="1" value="150" required />
+                </label>
+            </div>
+            <label>
+                Type
+                <input id="preferredStationaryType" name="preferredStationaryType" value="Pen" />
+            </label>
+            <button type="submit" class="secondary-button">Send request</button>
+            <div id="partnerResult" class="result-box"></div>
+        </form>
+    </aside>
+</section>
+
+<section class="workspace-panel create-panel">
+    <div class="panel-heading">
+        <div>
+            <p class="eyebrow">Protected CRUD</p>
+            <h2>Add stationary row</h2>
+        </div>
+    </div>
+    <form id="createForm" class="create-grid">
+        <label>
+            Code
+            <input id="catalogCode" name="catalogCode" value="DS-PEN-008" required />
+        </label>
+        <label>
+            Shelf label
+            <input id="shelfLabel" name="shelfLabel" value="Exam blue gel pen pack" required />
+        </label>
+        <label>
+            Type
+            <input id="stationaryType" name="stationaryType" value="Pen" required />
+        </label>
+        <label>
+            Material
+            <input id="materialGrade" name="materialGrade" value="Recycled polypropylene barrel" required />
+        </label>
+        <label>
+            Writing spec
+            <input id="writingSpec" name="writingSpec" value="0.7 mm blue gel" required />
+        </label>
+        <label>
+            Format
+            <input id="formatSize" name="formatSize" value="10-pack" required />
+        </label>
+        <label>
+            Bundle
+            <input id="bundleCount" name="bundleCount" type="number" min="1" value="10" required />
+        </label>
+        <label>
+            Shade set
+            <input id="shadeSet" name="shadeSet" value="Blue" required />
+        </label>
+        <label>
+            Rack
+            <input id="rackSlot" name="rackSlot" value="A2" required />
+        </label>
+        <label>
+            Restock floor
+            <input id="restockFloor" name="restockFloor" type="number" min="0" value="25" required />
+        </label>
+        <label>
+            Units
+            <input id="availableUnits" name="availableUnits" type="number" min="0" value="140" required />
+        </label>
+        <label>
+            Retail Rs.
+            <input id="retailRupees" name="retailRupees" type="number" min="1" step="0.01" value="120" required />
+        </label>
+        <label class="checkbox-label">
+            <input id="examKitReady" name="examKitReady" type="checkbox" checked />
+            Exam kit ready
+        </label>
+        <button type="submit" class="primary-button">Create row</button>
+    </form>
+</section>

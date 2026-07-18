@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+.idea/
+.vscode/
+TestResults/
+*.user
+*.suo
+*.pfx
+certs/*
+!certs/.gitkeep
+.env
+.chrome-profile/
+.edge-profile/
+stationary-dashboard.png

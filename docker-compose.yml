@@ -1,0 +1,50 @@
+services:
+  stationary-mongodb:
+    image: mongo:8.0
+    container_name: dikshith-stationary-mongodb
+    restart: unless-stopped
+    ports:
+      - "27018:27017"
+    environment:
+      MONGO_INITDB_DATABASE: dikshith_stationary
+    volumes:
+      - stationary-mongo-data:/data/db
+      - ./mongo-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  stationary-servicehub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dikshith-stationary-servicehub
+    restart: unless-stopped
+    depends_on:
+      stationary-mongodb:
+        condition: service_healthy
+    ports:
+      - "8081:8080"
+      - "7443:8443"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Docker
+      ASPNETCORE_URLS: "https://+:8443;http://+:8080"
+      ASPNETCORE_Kestrel__Certificates__Default__Path: /https/stationary.pfx
+      ASPNETCORE_Kestrel__Certificates__Default__Password: stationary-dev-pass
+      HttpsRedirectionPort: 7443
+      StationaryMongo__ConnectionString: mongodb://stationary-mongodb:27017
+      StationaryMongo__DatabaseName: dikshith_stationary
+      StationaryMongo__CollectionName: stationary_items
+      Jwt__Issuer: DikshithStationaryServiceHub
+      Jwt__Audience: StationaryFrontendAndModules
+      Jwt__SigningKey: DikshithStationaryDevelopmentSigningKey2026!
+      Jwt__TokenMinutes: 240
+      Jwt__DevelopmentClientId: dikshith-stationary-dashboard
+      Jwt__DevelopmentClientSecret: stationary-demo-secret
+    volumes:
+      - ./certs:/https:ro
+
+volumes:
+  stationary-mongo-data:

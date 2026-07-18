@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Stationary.Context/Stationary.Context.csproj" />
+    <Project Path="src/Stationary.DMO/Stationary.DMO.csproj" />
+    <Project Path="src/Stationary.DTO/Stationary.DTO.csproj" />
+    <Project Path="src/Stationary.ServiceHub/Stationary.ServiceHub.csproj" />
+  </Folder>
+</Solution>
